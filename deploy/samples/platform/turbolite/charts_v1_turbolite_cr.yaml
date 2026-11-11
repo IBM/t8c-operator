@@ -18,7 +18,7 @@ spec:
     turboLite:
       enabled: true
     repository: icr.io/cpopen/turbonomic
-    tag: 8.21.4
+    tag: 8.21.5
     enableExternalSecrets: true
 
   # Most components are disabled by helper templates when turboLite.enabled is set to true.
@@ -31,6 +31,8 @@ spec:
   clickhouse:
     enabled: false
   metrics-store:
+    enabled: false
+  onprem-cost:
     enabled: false
 
   # Only used in Red Hat OpenShift deployments - uncomment if needed

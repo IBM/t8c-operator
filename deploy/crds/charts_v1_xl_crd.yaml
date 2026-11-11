@@ -1177,6 +1177,13 @@ spec:
                   tolerations:
                     *componentTolerations
                   persistentVolumeClaim: *persistentVolumeClaim
+                  enableStatefulSet:
+                    # Enable HA StatefulSet mode (false = single-pod Deployment, true = headless StatefulSet)
+                    type: boolean
+                  replicaCount:
+                    # Number of Kafka broker pods when enableStatefulSet=true (1 = single-node, 3 = HA)
+                    type: integer
+                    minimum: 1
                   env:
                     # environment variables
                     type: array
@@ -1694,6 +1701,9 @@ spec:
                     x-kubernetes-preserve-unknown-fields: true
                   serviceAccountName:
                     type: string
+                  affinity:
+                    type: object
+                    x-kubernetes-preserve-unknown-fields: true
                 type: object
 
               tunnel:
@@ -3433,6 +3443,45 @@ spec:
                 type: object
               history:
                 properties:
+                  dbSecretName:
+                    *dbComponentProperties
+                  annotations:
+                    type: object
+                    x-kubernetes-preserve-unknown-fields: true
+                  serviceMesh:
+                    *serviceMesh
+                  tolerations:
+                    *componentTolerations
+                  env:
+                    # environment variables
+                    type: array
+                    items:
+                      type: object
+                    x-kubernetes-preserve-unknown-fields: true
+                  image:
+                    *imageProperties
+                  javaBaseOptions:
+                    type: string
+                  javaComponentOptions:
+                    type: string
+                  javaDebugOptions:
+                    type: string
+                  javaMaxRAMPercentage:
+                    type: string
+                  javaOptions:
+                    type: string
+                  debug:
+                    type: boolean
+                  resources:
+                    type: object
+                    x-kubernetes-preserve-unknown-fields: true
+                  serviceAccountName:
+                    type: string
+                type: object
+              onprem-cost:
+                properties:
+                  enabled:
+                    type: boolean
                   dbSecretName:
                     *dbComponentProperties
                   annotations:
@@ -7346,6 +7395,10 @@ spec:
                     x-kubernetes-preserve-unknown-fields: true
                   history:
                     # history property overrides
+                    type: object
+                    x-kubernetes-preserve-unknown-fields: true
+                  onprem-cost:
+                    # onprem-cost property overrides
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                   metadata:
